@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b0e13;
+  --panel: #10141b;
+  --panel-2: #161b24;
+  --line: #232b38;
+  --text: #e7e9ee;
+  --muted: #8b95a7;
+  --amber: #f59e0b;
+  --emerald: #10b981;
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background-image:
+    radial-gradient(1200px 600px at 12% -10%, rgba(91, 107, 130, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 100% 110%, rgba(16, 185, 129, 0.07), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(245, 158, 11, 0.35);
+}
+
+/* Scrollbars that match the dark panels */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3342 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a3342;
+  border-radius: 8px;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-[color:var(--line)] bg-[color:var(--panel)];
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-[color:var(--line)] bg-[color:var(--panel-2)] px-2.5 py-1 text-xs text-slate-300;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors
+      focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply btn border border-[color:var(--line)] bg-[color:var(--panel-2)] text-slate-200 hover:bg-ink-700;
+  }
+  .btn-primary {
+    @apply btn bg-slate-100 text-ink-950 hover:bg-white;
+  }
+  .btn-assist {
+    @apply btn w-full bg-amber-500 py-3.5 text-base text-ink-950 shadow-[0_0_0_1px_rgba(245,158,11,0.5),0_10px_30px_-10px_rgba(245,158,11,0.55)] hover:bg-amber-400;
+  }
+  .seg {
+    @apply inline-flex rounded-xl border border-[color:var(--line)] bg-[color:var(--panel-2)] p-1;
+  }
+  .seg button {
+    @apply rounded-lg px-3 py-1.5 text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70;
+  }
+  .seg button[aria-pressed="true"] {
+    @apply bg-slate-100 font-semibold text-ink-950;
+  }
+}
+
+/* The board sits on a raised slab so the amber and emerald hint overlays read clearly. */
+.board-shell {
+  border-radius: 14px;
+  padding: 10px;
+  background: linear-gradient(160deg, #1b2230, #121721);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Soft attention pulse while the engine is working on a hint */
+.assist-busy {
+  animation: assistPulse 1.2s ease-in-out infinite;
+}
+@keyframes assistPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.5), 0 10px 30px -10px rgba(245, 158, 11, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.9), 0 10px 40px -6px rgba(245, 158, 11, 0.85);
+  }
+}
+
+.typing span {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 2px;
+  border-radius: 999px;
+  background: #8b95a7;
+  animation: blink 1s infinite ease-in-out;
+}
+.typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

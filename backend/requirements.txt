@@ -1,0 +1,8 @@
+Django>=5.0,<5.2
+djangorestframework>=3.15
+django-cors-headers>=4.4
+python-chess>=1.11
+stockfish>=5.0
+# Optional: enables LLM-written teacher replies when ANTHROPIC_API_KEY is set.
+# Without it the teacher uses its built-in, engine-grounded rule-based replies.
+anthropic>=0.40
