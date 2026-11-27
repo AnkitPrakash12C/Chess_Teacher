@@ -623,7 +623,8 @@ export default function Page() {
     <div className="mx-auto flex min-h-screen max-w-[1320px] flex-col gap-4 px-3 py-4 sm:px-5 lg:px-6">
       <header className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">Checkora AI</h1>
+//           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">Checkora AI</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-50 sm:text-3xl">Chess Teacher AI</h1>
           <p className="text-sm text-slate-400">Play Stockfish. Learn from every move.</p>
         </div>
         <button className="btn-ghost lg:hidden" onClick={() => setDrawer(true)} aria-label="Open the chess teacher">
